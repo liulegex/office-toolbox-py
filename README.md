@@ -1,8 +1,8 @@
 # Office 批量处理工具箱（office-toolbox-py）
 
-批量替换 Word/Excel 内容、拆分与重命名工作表、解除工作表保护、查看/修改文档属性、旧格式转换及 Office/图片转 PDF。一个菜单入口，六项常用办公文档批量处理功能。
+批量替换 Word/Excel 内容、拆分与重命名工作表、解除工作表保护、查看/修改文档属性、旧格式转换及 Office/图片转 PDF。一个菜单入口，六项常用办公文档批量处理功能，全部代码合并在单个文件 `office_toolbox.py` 中。
 
-当前版本：**V2.0.0**
+当前版本：**V2.0.1**（单文件整合版）
 
 ## 功能列表
 
@@ -63,20 +63,23 @@ python office_toolbox.py
 - **工作表重命名（菜单 4）**会同步更新公式与定义名中的工作表引用，但图表、数据透视表等复杂引用建议保存后打开文件核对。保存前会自动生成 `_backup` 备份文件。
 - **元数据修改（菜单 5）**在未指定输出目录与后缀时直接改写原文件，重要文件请先自行备份；批量处理同理。
 
+## V2.0.1 更新说明
+
+- 单文件整合版：六项功能的全部代码合并进 `office_toolbox.py` 一个文件，不再需要 `tools/` 包；同时删除旧版 V1 脚本，仓库只保留 `office_toolbox.py`、`README.md`、`requirements.txt`、`文件信息.xlsx` 四个文件。
+- 功能与 V2.0.0 完全一致，仅文件结构整合，运行方式不变：`python office_toolbox.py`。
+
 ## V2.0.0 更新说明
 
 - 项目更名为 **Office 批量处理工具箱（office-toolbox-py）**，新增统一菜单入口 `office_toolbox.py`。
-- 合并原有批量替换脚本与五个独立脚本：文档拆分、解除工作表保护、批量重命名工作表、元数据与旧格式转换、Office/图片转 PDF，代码整理为 `tools/` 包。
+- 合并原有批量替换脚本与五个独立脚本：文档拆分、解除工作表保护、批量重命名工作表、元数据与旧格式转换、Office/图片转 PDF。
 - 修复多个已知问题，包括：修改 .xlsx 最后修改者时变量名错误必然报错；文档拆分的“每 N 页”参数不生效；解除保护漏检 `<sheetProtection/>` 且文案与 .xls/.xlsb 支持情况矛盾；工作表重命名不校验非法字符/超长/重名、公式引用不更新、插入方向参数无效；转 PDF 的 LibreOffice 备用路径在非 Windows 上找不到、不校验 PDF 是否生成；缺依赖时程序在启动阶段直接退出等。
 - 新增 `requirements.txt`，可选依赖改为惰性导入，缺库时主菜单仍可打开。
 
-## 旧版脚本说明
+## 文件说明
 
-以下 V1 文件保留在仓库中，兼容旧用法，不再更新：
+仓库只保留四个文件：
 
-- `Batch_ReplaceOffice_V1.0.0.py`：V1 批量替换主脚本（支持 .doc/.docx/.xls/.xlsx）。
-- `batch_replace_docx.py`：仅处理 Word（.doc/.docx）的单独脚本。
-- `batch_replace_xlsx.py`：仅处理 Excel（.xls/.xlsx）的单独脚本。
+- `office_toolbox.py`：全部功能代码（单文件），运行入口。
+- `README.md`：本说明。
+- `requirements.txt`：依赖列表。
 - `文件信息.xlsx`：批量替换规则表示例。
-
-新功能与修复都在 V2 的 `office_toolbox.py` + `tools/` 中，建议使用新版入口。
