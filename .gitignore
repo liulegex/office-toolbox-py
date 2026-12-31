@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+_backup/
+PDFOutput/
+PDF/
+*_拆分结果/
+*.backup
+*.backup_*
+*_backup.xlsx
+*_backup.xlsm

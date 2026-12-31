@@ -1,0 +1,9 @@
+# Office 批量处理工具箱 V2.0.0 依赖
+# 安装：pip install -r requirements.txt
+openpyxl
+python-docx
+Pillow
+# Windows COM 转换（调用本机 Microsoft Office / WPS），仅 Windows 需要
+pywin32; sys_platform == "win32"
+# 可选：.doc 转 .docx 时无需安装 Word 的备选方案（菜单 1）
+# aspose-words-foss
